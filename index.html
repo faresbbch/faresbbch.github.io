@@ -19,8 +19,11 @@
     <link rel="stylesheet" href="css/layout.css" />
     <link rel="stylesheet" href="css/components.css" />
     <link rel="stylesheet" href="css/pages.css" />
-
+    
     <style>
+      .maintenance-page .maintenance-text { max-width: 34ch; font-family: 'Garamond Pro Semibold', serif; font-style: italic; font-size: 1.6rem; line-height: 1.35; letter-spacing: -0.015em; color: var(--ink); text-wrap: balance; }
+      .maintenance-page .maintenance-text + .maintenance-text { margin-top: 16px; max-width: 42ch; font-family: 'Garamond Pro', serif; font-size: 1.35rem; letter-spacing: 0; color: var(--muted); }
+      .maintenance-page .topbar-title { font-size: clamp(5rem, 4.5vw, 4.2rem); max-width: none; white-space: nowrap; transform: translateY(-10px); }
       .maintenance-page .maintenance-text + .maintenance-text { margin-top: 10px; font-style: italic; }
       .maintenance-page .hero-icons { justify-content: center; margin-top: 32px; }
     </style>
@@ -32,22 +35,26 @@
         <a href="index.html" class="brand">
           <img src="images/logo.png" alt="Fares Blibeche" class="brand-logo" />
         </a>
+        <h1 class="topbar-title">Under maintenance ...</h1>
       </header>
 
       <main class="maintenance-main">
         <section class="maintenance-block">
-          <h1>Under maintenance ...</h1>
           <p class="maintenance-text">
             This website is being updated and will be back very soon.
             Thank you for your patience.
           </p>
           <p class="maintenance-text">
-            Ce site est en cours de mise à jour et sera de retour très prochainement.
+            Ce site est en cours de mise à jour et sera de retour très prochainement. Merci pour votre patience.
           </p>
-          <a href="files/cv_english.pdf" class="button primary cv-button" target="_blank" rel="noopener noreferrer">
-            <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
+          
+
+          <a href="files/cv_english.pdf" class="button primary" target="_blank" rel="noopener noreferrer"
+             style="padding: 12px 30px; font-family: 'Garamond Pro Bold', serif; font-style: italic; font-size: 1.3rem; letter-spacing: 0.02em; color: #e3d9c8;">
             Read my CV
           </a>
+
+
           <div class="hero-icons" aria-label="External links">
             <a href="mailto:fares.blibeche@psl.eu" class="hero-icon" aria-label="Email">
               <i class="fa-solid fa-at"></i>
