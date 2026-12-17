@@ -1,0 +1,31 @@
+/* Contact: the back of a postcard. Message on the left, sender on the address lines, the cup on the stamp */
+.contact{max-width:60rem;margin-inline:auto}
+.contact h1{font-size:clamp(2.6rem,5vw,4.2rem);letter-spacing:-.03em;margin:1.2rem 0 1rem}
+.intro{font-size:1.4rem;line-height:1.35;font-style:italic;font-weight:600;margin-bottom:1.6rem}
+.postcard{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--grain),#f8f2e4;box-shadow:0 1px 2px rgba(42,34,28,.3),0 10px 24px rgba(42,34,28,.18)}
+.message,.address{display:flex;flex-direction:column;padding:1.8rem 2rem 2rem}
+.address{border-left:1px solid #b9ab95;margin-block:1.8rem;padding-block:0 .2rem}
+.postcard label{font-family:var(--narrow);font-size:1.12rem;letter-spacing:.02em;color:var(--muted)}
+.postcard :is(input:not([type=hidden],[type=checkbox]),textarea){width:100%;border:0;border-radius:0;background-color:transparent;color:var(--ink);font:italic 400 1.3rem/2.2rem Garamond,"EB Garamond",Georgia,serif;padding:0 .2rem}
+/* writing lines: they scroll with the text */
+.postcard .message textarea{flex:1;min-height:19.8rem;resize:vertical;background:repeating-linear-gradient(transparent 0 calc(2.2rem - 1px),#cdbfa6 calc(2.2rem - 1px) 2.2rem) local}
+.postcard input:not([type=hidden],[type=checkbox]){border-bottom:1px solid #a8977c;margin-bottom:1.3rem}
+.postcard :is(input,textarea):focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.address .button{align-self:flex-end;margin-top:auto;border:0;font:italic 700 1.25rem/1.5 Garamond,"EB Garamond",Georgia,serif;cursor:pointer}
+.button:disabled{opacity:.6;cursor:default}
+.button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+/* stamp: perforated paper edge, cut with a mask */
+.stamp{align-self:flex-end;width:92px;height:112px;padding:9px;margin-bottom:1.4rem;rotate:2deg;filter:drop-shadow(0 1px 1px rgba(42,34,28,.35))}
+.stamp::before{content:"";display:block;position:absolute;inset:0;background:#fdfaf2;
+  -webkit-mask:radial-gradient(circle,transparent 3px,#000 3.4px) -5px -6px/10px 10.18px;mask:radial-gradient(circle,transparent 3px,#000 3.4px) -5px -6px/10px 10.18px}
+.stamp>span{position:relative;display:block;height:100%;background:url(../images/cup.png) center/auto 66px no-repeat,var(--blue)}
+.status{min-height:1.5em;margin:.9rem 0 .2rem;font-weight:600;font-style:italic}
+.contact .credit{margin-bottom:2.5rem}
+@media(max-width:760px){
+  .postcard{grid-template-columns:minmax(0,1fr)}
+  .message{padding:1.3rem 1.3rem 1.2rem}
+  .postcard .message textarea{min-height:13.2rem}
+  .address{position:relative;border-left:0;border-top:1px solid #b9ab95;margin:0 1.3rem;padding:1.3rem 0 1.5rem}
+  .stamp{width:72px;height:92px}
+  .stamp>span{background-size:auto 50px,auto}
+}

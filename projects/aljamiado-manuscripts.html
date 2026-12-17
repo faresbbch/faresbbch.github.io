@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fares Blibeche | Aljamiado manuscripts</title>
+<meta name="description" content="Fares Blibeche, Aljamiado manuscripts: How do you teach a machine to read Spanish written in Arabic script?">
+<link rel="canonical" href="https://faresbbch.com/projects/aljamiado-manuscripts.html">
+<link rel="icon" href="../images/cup.png">
+<link rel="preload" href="../fonts/PathwayGothicOne.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../fonts/Garamond Pro Bold Italic.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/project.css">
+<script src="../js/header.js" defer></script>
+
+</head>
+<body>
+<header class="top"><div>
+<a class="cup" href="../coffee.html" aria-label="Coffee"></a>
+<nav aria-label="Main"><a href="../index.html">Home</a><a href="../projects.html">Projects</a><a href="../cv.html">CV</a><a href="../contact.html">Contact</a></nav>
+</div></header>
+<main>
+<article class="project aljamiado">
+<section class="head"><figure><div class="folio"><img src="../images/aljamiado.jpg" alt="Manuscript page with large Arabic lines and smaller Aljamiado lines between them" width="1300" height="1526"><svg class="seg" viewBox="0 0 1000 1174" aria-hidden="true"><rect x="140" y="384" width="650" height="96" class="ar"/><rect x="140" y="552" width="650" height="72" class="ar"/><rect x="140" y="720" width="650" height="84" class="ar"/><rect x="140" y="886" width="650" height="66" class="ar"/><rect x="150" y="1046" width="640" height="72" class="ar"/><rect x="195" y="320" width="585" height="48" class="al"/><rect x="150" y="488" width="625" height="50" class="al"/><rect x="195" y="658" width="580" height="48" class="al"/><rect x="150" y="828" width="625" height="40" class="al"/><rect x="155" y="988" width="620" height="44" class="al"/><text x="808" y="352" class="al">Aljamiado</text><text x="808" y="440" class="ar">Arabic</text></svg></div></figure><div class="cartel aljamiado"><h1>How do you teach a machine to read Spanish written in Arabic script?</h1><p class="by">Aljamiado manuscripts, 2025–2026</p></div><p class="credit">Qur’an in Arabic with a Romance translation in Arabic letters between the lines, manuscript RESC/25, CSIC. <a href="https://commons.wikimedia.org/wiki/File:Aljamiado_Quran_RESC_25.jpg">Wikimedia Commons</a>, CC BY-SA 4.0. The outlines illustrate line segmentation.</p></section>
+<div class="cols"><dl><div><dt>Inventory</dt><dd>FB.2025.2</dd></div><div><dt>Date</dt><dd>2025–2026</dd></div><div><dt>Context</dt><dd>Research internship, PROCLAC Lab</dd></div><div><dt>Material</dt><dd>15th-century manuscripts</dd></div><div><dt>Technique</dt><dd>eScriptorium, Kraken, Python, XML, TEI</dd></div></dl><div class="text"><h2>The manuscripts</h2><p>Aljamiado texts write Romance languages with Arabic letters. They sit between two worlds, and most tools for reading old documents were built for one or the other.</p>
+<h2>The pipeline</h2><ol class="steps"><li><b>Images.</b> Photographs of the manuscripts are collected, then split and cropped page by page.</li><li><b>Segmentation.</b> In eScriptorium, each page is divided into zones and lines.</li><li><b>Transcription.</b> Kraken models for handwritten text recognition propose a reading, which is corrected by hand and used to train them further.</li><li><b>Encoding.</b> The text is structured in XML, following the Text Encoding Initiative.</li></ol>
+<h2>My part</h2><p>I was a research intern at the PROCLAC Lab (Collège de France, EPHE and CNRS) from December 2025 to July 2026, supervised by Riham Mokrani and Nuria de Castilla. I worked on optimising this pipeline for 15th-century Arabic and Aljamiado manuscripts.</p></div></div>
+</article>
+</main>
+</body>
+</html>

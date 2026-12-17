@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fares Blibeche | Characters of the fantastic</title>
+<meta name="description" content="Fares Blibeche, Characters of the fantastic: Have the heroes of French fantastic fiction changed since 1850?">
+<link rel="canonical" href="https://faresbbch.com/projects/fantastic-characters.html">
+<link rel="icon" href="../images/cup.png">
+<link rel="preload" href="../fonts/PathwayGothicOne.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../fonts/Garamond Pro Bold Italic.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/project.css">
+<script src="../js/header.js" defer></script>
+
+</head>
+<body>
+<header class="top"><div>
+<a class="cup" href="../coffee.html" aria-label="Coffee"></a>
+<nav aria-label="Main"><a href="../index.html">Home</a><a href="../projects.html">Projects</a><a href="../cv.html">CV</a><a href="../contact.html">Contact</a></nav>
+</div></header>
+<main>
+<article class="project fantastic">
+<section class="head"><figure><img src="../images/horla.jpg" alt="Engraving: a man at his desk sees a ghostly face in the mirror"></figure><div class="cartel fantastic"><h1>Have the heroes of French fantastic fiction changed since 1850?</h1><p class="by">Characters of the fantastic, November 2025</p></div><p class="credit">The apparition in Maupassant’s <i>Le Horla</i>, drawn by William Julian-Damazy and engraved by Georges Lemoine, 1908. <a href="https://commons.wikimedia.org/wiki/File:Horla-Apparition.png">Wikimedia Commons</a>, public domain. In the mirror: the similarity matrix of our characters.</p></section>
+<div class="cols"><dl><div><dt>Inventory</dt><dd>FB.2025.3</dd></div><div><dt>Date</dt><dd>November 2025</dd></div><div><dt>Context</dt><dd>With Maxence Mirosavic, NLP class</dd></div><div><dt>Material</dt><dd>BookNLP-fr corpus: 66 novels, 1850–2025</dd></div><div><dt>Technique</dt><dd>FlauBERT embeddings, cosine similarity, clustering</dd></div><div><dt>Access</dt><dd><p class="links"><a href="https://github.com/faresbbch/Evolution-Personnage-Fantastique-cpes-nlp1">Code and article</a></p></dd></div></dl><div class="text"><h2>The question</h2><p>In fantastic fiction, the supernatural breaks into an ordinary world, and the characters have to face it. With Maxence Mirosavic, I asked whether these characters changed in French novels between 1850 and 2025.</p>
+<h2>The method</h2><p>From the BookNLP-fr corpus we kept 66 fantastic novels and their ten most frequent characters. Each character is described by the verbs and adjectives attached to them. FlauBERT turns those words into vectors, and every character can then be compared with every other.</p>
+<h2>What it shows</h2><figure><img src="../images/matrix.jpg" alt="Orange similarity matrix that looks like woven cloth"><figcaption>Similarity between characters, based on their verbs. Pale bands are characters unlike the rest.</figcaption></figure>
+<p>Most characters resemble one another, as one might expect within a single genre. Clustering still brings out archetypes: the young and brave hero, the imposing expert of the supernatural, the easily frightened, the detective. Most last through the whole period. The elderly helper and the pensive, sentimental character fade from the 1980s.</p></div></div>
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,30 @@
+/* Book covers, shared by the shelf and the list. Text scales with the width of the cover. */
+main h1{font-size:clamp(2.6rem,5vw,4.2rem);letter-spacing:-.03em;margin:1.2rem 0 2.2rem}
+.cover{container-type:inline-size;position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;border-radius:1px 3px 3px 1px}
+/* hinge groove near the spine, light falling from the left */
+.cover::after{content:"";position:absolute;inset:0;margin:0;border-radius:inherit;box-shadow:inset -1px 0 1px rgba(255,255,255,.25),inset 0 -1px 1px rgba(0,0,0,.2);
+  background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(255,255,255,.16) 1.6%,rgba(0,0,0,.02) 3.6%,rgba(0,0,0,.24) 4.8%,rgba(255,255,255,.2) 6%,transparent 9%,transparent 80%,rgba(0,0,0,.07)),var(--grain)}
+.cover>*{margin-inline:10cqw 7cqw}
+.cover .no{font-family:var(--narrow);font-size:5.6cqw;letter-spacing:.02em;padding-top:6cqw}
+.ct{font-weight:700;font-style:italic;font-size:10.6cqw;line-height:1;margin-block:1.5cqw 4cqw;text-wrap:balance}
+.art{flex:1 1 0;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;container-type:size}
+.cover .art{margin-inline:0}
+.art>svg{width:88%;height:100%}
+.art>img{width:100%;height:100%;object-fit:cover}
+.art .folio{position:relative;display:block;width:min(84cqw,85cqh)}
+.au{font-style:italic;font-size:5.8cqw;padding-block:4cqw 6cqw}
+.seg{position:absolute;inset:0;width:100%;height:100%}
+
+.seg rect{fill:none;stroke-width:4}
+.seg .ar{stroke:#b3262a}
+.seg .al{stroke:#2f6b45}
+.seg text{display:none}
+/* one colour per book: cover, spine, boards */
+.aljamiado{--cloth:var(--rose);--on:var(--ink)}
+.dialects{--cloth:var(--blue);--on:var(--ink)}
+.fantastic{--cloth:var(--brown);--on:#f3dcc0}
+.yugioh{--cloth:var(--ochre);--on:var(--red)}
+.football{--cloth:var(--green);--on:var(--paper)}
+.jasminetea{--cloth:#efe7d6;--on:var(--ink)}
+.cover,.spine,.note{background-color:var(--cloth);color:var(--on)}
+.cover.jasminetea .art{color:var(--red)}

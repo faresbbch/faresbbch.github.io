@@ -1,82 +1,75 @@
-@font-face {
-  font-family: "Garamond Pro Bold";
-  src: url("../fonts/Garamond Pro Bold Italic.ttf") format("truetype");
-  font-weight: 400;
-  font-style: italic;
-}
+/* Fonts, colours, background, sticky header, cartels: shared by every page */
+@font-face{font-family:Garamond;src:url("../fonts/Garamond Pro Regular.ttf");font-weight:400}
+@font-face{font-family:Garamond;src:url("../fonts/Garamond Pro Italic.ttf");font-weight:400;font-style:italic}
+@font-face{font-family:Garamond;src:url("../fonts/Garamond Pro Semibold.otf");font-weight:600}
+@font-face{font-family:Garamond;src:url("../fonts/Garamond Pro Semibold Italic.otf");font-weight:600;font-style:italic}
+@font-face{font-family:Garamond;src:url("../fonts/Garamond Pro Bold.ttf");font-weight:700}
+@font-face{font-family:Garamond;src:url("../fonts/Garamond Pro Bold Italic.ttf");font-weight:700;font-style:italic}
+@font-face{font-family:Pathway;src:url("../fonts/PathwayGothicOne.ttf")}
 
-@font-face {
-  font-family: "Garamond Pro Bold";
-  src: url("../fonts/Garamond Pro Bold.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
+:root{
+  --ink:#2a221c;--paper:#f6f1e7;--beige:#e3d9c8;--muted:#5f5349;
+  --red:#7d1f1a;--green:#4f7057;--blue:#a9c1c9;--ochre:#dca945;--rose:#e9bfc1;--brown:#3a1410;
+  /* two grains: a light one on books and cards, and on the sky the fine noise and soft picture lines of an old screen */
+  --grain:url(../images/grain.png) 0 0/110px;--grain-sky:url(../images/grain-sky.png) 0 0/420px;
+  --narrow:Pathway,"Arial Narrow",sans-serif;
 }
+*{box-sizing:border-box}
+/* overscroll-behavior: the page stops at its first and last line, without bouncing past them */
+html{scroll-padding-top:7rem;overscroll-behavior:none;background:#e0dfdb}
+body{margin:0;color:var(--ink);font:400 1.25rem/1.5 Garamond,"EB Garamond",Georgia,serif}
+/* The sky and its grain are one sheet of paper, as long as the page: everything scrolls together.
+   The picture is the sky followed by its mirror image, so it repeats without a seam. Grain never covers text or photos. */
+body{position:relative;display:flow-root;min-height:100vh}
+body::before,.top::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:var(--grain-sky),url(../images/sky-sheet.jpg) top center/max(100%,146.25vh) auto}
+h1,h2,h3{font-weight:700;font-style:italic;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0 0 1em;text-wrap:pretty}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.18em}
+a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+figure{margin:0}
+main{max-width:1240px;margin-inline:auto;padding-inline:clamp(1rem,3vw,2rem)}
+svg text{font-family:var(--narrow);font-size:20px;fill:currentColor}
+.hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
-@font-face {
-  font-family: "Garamond Pro";
-  src: url("../fonts/Garamond Pro Italic.ttf") format("truetype");
-  font-weight: 400;
-  font-style: italic;
-}
+/* Pages fade into one another and the header stays in place */
+@view-transition{navigation:auto}
+::view-transition-group(root){animation-duration:.18s}
+.top{view-transition-name:header}
 
-@font-face {
-  font-family: "Garamond Pro";
-  src: url("../fonts/Garamond Pro Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-}
+/* Header: part of the page at the top, lifted by a shadow once the page scrolls.
+   It carries its own piece of the same sky, and tucks in a little when it sticks */
+.top{position:sticky;top:-.55rem;z-index:5;overflow:clip;transition:box-shadow .25s}
+.top>div{max-width:1240px;margin-inline:auto;padding:1.1rem clamp(1rem,3vw,2rem) .8rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.top.scrolled{box-shadow:0 5px 18px rgba(42,34,28,.28)}
+/* The cup lives in the stylesheet, so it is painted with the page and never flashes */
+.cup{width:41px;height:58px;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHoAAACuCAMAAADOKOnvAAAAflBMVEUAAAAvHhEyIBJUAAAvGhIwHhEvHREwHhEvHREwHhEwHhE5AAAtJAwvIBEwIBEwIBIwIBEwIBF/AAAwIBI1NQEeHhApJib/AAAzMzMAVQBVVQBFFxcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAsGK3aAAAAIHRSTlMA+/4DE85OkC2xbwQQMk/Sco8CsgUICAEFAwMLAAAAAH/TN9wAAAmXSURBVHja7VzZguOoDjX7YrwkTnp65v7/f16QhJfE5WzYeSleKt1VyTEgpCNxlKr6bEjH2ClUxw9Rac4Yd/IL2JWP0Iz7LyBLlgZnh0+7hvVO2O3xszYEbeJjHDvOQ4R2ydCO3+ouQvvvQDPOVfsVaJtQG/4NaJ1Q9fegmzh1Jb8CLb8HXalo5vYb0EPlePLi9fEWrqo+Qqs/0a/W4mBoYVla94OXXKZtDuDJORuM1weGLrQweILo2PiRgRstrLIuwjLY+MPitc/GrR3M2lTnA6lZhMN9b/SRe101OWqJ6huhq7vm9T/yXKeAnU7XNwYcq+Yr0Cl0cP0d6HSwm1/oI9xJ/c29lraR32Ao2sSsg6mU9hzLy7TiEKv44ZTwxDHNY4cGyjGfH6HNkavN5uNIMvo/xRfQ+ihokSsJBMzd3+OKRmZmYtwc6MrEZGQxt9ZHMxOOw+nDkzx7Uko5b79Cyc7HQy43/Xf8jt/xOz53JdM4DvH4Wc44yFVaGI3WrdbW7lkroZ9B2rY3Timgv1Qt2q1gJCjB0JHrqwlsyQg3svp3jQEX2eqTYreIfBqb0Lcr9/x8A8HeIMZURzkaLC34T7Uq6X3f2iBfCLDpj/4NresyLM1ZuZPXybImThQ2alXB4fs6d9Ly8uykGz9ON/1Qg2mbRq4c7Me3fvTgyrTi8YStd4SLsO3ske/gttDdZCLphTrZTeCrdtN0ldE23B3sp0foT+lg8PEDmbEPElf8s4gbPidgdTya6WTmVRx+SBcalXGR5lYfOs7x7bLxQ57T6sw9/TLOtyTfpI+xPU2M3R0KOSCwg3UunThe4JwDOF9m4+fKdvC/rtkBd5x90HhXsCiZXxQg97vy+gRuSF1wXtx/c2X3TijqfNPevCOyuPFirwani6Ulx3edQyr4dXZ7kzdBnsWvU+V+Pu30JFv1kOkXf0IkDL030/Bej/FEPPbTLbk2T9NOlzZq81hGjuJPxrm0PHcjxjRjWnl9gB//X+ZqW7wtEdnI1gUWGLcb79SIyFYGPUC828P4JtY/KfgOncoMOpWV1WX9z/UwRYDNQQ/WrQWoeu5RPF7+ivH2Ihm4uAH+zxr2DOryAZjTc/OAOyCpDYUQ1sL+kolbKnTeVEak717EHeEHO+ftsj3liAgSLcNHM9OZXEIFTGRg9hYuTcNnSmZ7M0XiFLZq2F+NOB62AB/K0hrp7n1gjH8yaO1HYsknpiBmtXswcEPgqg8gA/gEGCfOOJ8RPNfm0x/YElpX/YwoaPYpMmNzOguROJJjmR1Yhsa1rySBM84/B54dd4MVRZ1ico33r2PAcHAzWMPRY0VgEbRzpm8kHLNAHrSJpAGsOsZngbdFcG8isAL5nAfZAgXX6u11PNgCjSfdkVBFm3fwu0meh8e8zxyWvwqJ7jwGlPrGn4MRp+Ne57IynuyFMpDCRbx/Hx/gx0eYRRDw4F7PcpS5c3JzToZkgUPcvBUl5jfFcKV9Sqn5TX45Pk0XE7+E2Fo5+4Db63M5sa8/WlcD3VC5yJJW9ZCzhCOEJpYR9HJAaSFcFu9YD5cWkFniAzbScZOWwDA8YBtSzMf85+FfNIp4n0DaCyM9TtJgPqECFaujekoeRaYtq5bxXA0JPYrj9hOgikozCsg1vVRwrDFa2h2hKw9wMVLW9DI+hEq2nkwvnq/9oA0x34jcw8sh+nJrjEQ+6PaDzqmGONPL01JJwxK02iHPCuBIWLrvrAm5nnwchE6ADuUtrAdHko5zwCy2v1PSAPSlPPQpcfY2Bi3yKW21Dr2Dkif6EpWSqZbzlYx+gpa7aChQj0bebFnKnaDrfeX6MZf0y83edcHTlC90sgMo4ub11J2hs2l7dOUL7zFC7+NSMFAzn4OIr46Crh2dbEI21WHQFniQzUHEVcdBx/VOpk2c0F1WoHfTL4W+lzmI3BaJENrtKQ6kSlmcs1iBNsCT9qiYhUQE15VCE/QuUp5/KN2JyL67WXGExgLDf7twBTrY0ZFHnnC+g9Y7NYxA0pGIIBYPupVZh31Cl+wyHevvarKo92XVeY/TRSyF9Tl4mfOtjCkttdtBEylgfxNB8DMbr+di+oR5mqpJJU/WqYvBkjbcrJ0tW81raGV3mzKuNLF/ULqk540TMnes7DFaqk1OTh0KZpOWHh7h32qPVpic39bU5ocrDykB8KW9BLBoYJDfgm+b2gYulOSe56XD4r4sOtBobH7o/47QuN5pq+t5wbScjQ1TricdSAuwTyPVNRRV4BcNFMUoSpcNrKbXJofIM3obnS8/ilLx82RgcNPCkSk5MKkaDnW+ZyveSoApB+AQcmRKAa0ZepHGoCEK2xkyEwXVzzHxqXKHH3Rg+ZwllGQLuRRpAmbWYObpNbVUCrxqOY9ep5w/Q6tFA7u6zMxQ+JqMGdh5u9Q0yHIcgXVoYFOdsMIo1eL16fwut3AvQZNL4POcHgy8v1HRi59v2T64tEUDi6Z9meKku9Xviz2C18yPXmW+04INsIuzJCk9Kls/iit5SXX/Lump6Q43LYO4axIqmQeYyY8CU5IUx/Am75bEFXXjaSpYusGHkGBOp97LFT5R8nid01ShflSbnGT/SD4DHq9yNt60IfsUWHi8WVuRFOXjVbiMI3Nh4YIOU/zUUly2V+ecA3Va+E06QhVqUZwukAMZftxQbDMtWrpD5CHcXaKu9XoWnbblk9pFUOn9p/Ngiu627GYFK0HEW2yoAUslQALFLqdF9c7+9Nm4KNyWm/UYlgUcra1qKGSertRuS21vu7TF5tcF7PF9LzjpTZ0tZkDFYud0/XdVj10l8FT191y+E+qRuJiUZ6W/8CUg8T5Xj7vEyhZWxCLb2Bh/FC/9HTsW2/vEE82IJU93ZgLu8lwjZJL7hWJ8JS33c63KNZYVIUsqhPyCrzBE3Ysx0+cZvhiI1ogyyJ188X4KyJz4TC1r+OupRcpaYglbvg8u4Cs9svblRR4Ntezr2+Byqie8WmPE1Ey11/c0zKSKVvKNN6dvQEnr1Rn7eoJLb+ZGvrdXfpQjNs/PHIQIBpesez8YNAbb6UdpoHhGfa9Jp9jp+pPTYbP0NPZtNGEbHZUXPSr14lJ9TG5JcJs+rzMki6xvBEj5nxf4khrsKSiic0+64VEM6nyzPpv47TSmy/tTqCsbJYfdJEXlg4kdbElvJnFY3advd8h/0Z3K1tblKMBd0R3OxKpsaEP5hrZrFIqvNpWxWQ9Rs0u/Ira1mUntyOd9U7FLpod2FbFjE2EUO7pBzda7i+1arX29Wa76P3yDTBmjGlX0AAAAAElFTkSuQmCC) center/contain no-repeat;transition:rotate .25s}
+.cup:hover{rotate:-6deg}
+.top nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.2rem 1.7rem;font-family:var(--narrow);font-size:1.4rem;letter-spacing:.02em}
+.top nav a{text-decoration:none}
+.top nav a:hover,.top nav [aria-current]{text-decoration:underline}
 
-@font-face {
-  font-family: "Garamond Pro Semibold";
-  src: url("../fonts/Garamond Pro Semibold Italic.otf") format("opentype");
-  font-weight: 400;
-  font-style: italic;
-}
+.button{display:inline-block;background:var(--ink);color:var(--beige);padding:.6rem 1.5rem .7rem;font-weight:700;font-style:italic;text-decoration:none}
+.button:hover{background:#453930}
+.credit,figcaption,.by{font-family:var(--narrow);letter-spacing:.02em}
+.credit,figcaption{font-size:1.02rem;line-height:1.35;color:var(--muted)}
+.by{font-size:1.25rem}
 
-@font-face {
-  font-family: "Garamond Pro Semibold";
-  src: url("../fonts/Garamond Pro Semibold.otf") format("opentype");
-  font-weight: 400;
-  font-style: normal;
-}
+/* Cartels: one colour per project, with the light grain */
+.cartel{padding:1.6rem 1.8rem 1.8rem;background:var(--ochre)}
+.cartel>:last-child{margin-bottom:0}
+.cartel.jasminetea{background-color:var(--ink);color:var(--beige)}
+.cartel.dialects{background-color:var(--ochre)}
+.cartel.yugioh{background-color:var(--green);color:var(--paper)}
+.cartel.aljamiado{background-color:var(--rose)}
+.cartel.football{background-color:var(--beige)}
+.cartel.fantastic{background-color:var(--red);color:#f3e4d2}
+.cartel,.note{background-image:url(../images/grain.png);background-size:110px}
 
-:root {
-  --paper: #f6f1e7;
-  --ink: #2a221c;
-  --muted: #6f655d;
-  --line: rgba(42, 34, 28, 0.16);
-  --panel: #ddd0bb;
-  --panel-2: #e9dfd0;
-  --max-width: 1280px;
-  --radius: 24px;
-  --shadow: 0 18px 50px rgba(42, 34, 28, 0.06);
+@media(max-width:760px){
+  .cup{width:34px;height:48px}
+  .top nav{font-size:1.2rem;gap:.1rem 1rem}
 }
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  color: var(--ink);
-  background: var(--paper);
-  font-family: "Garamond Pro", serif;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.17;
-  background-image: url("../images/sky_texture_background.jpg");
-  background-size: cover;
-}
-
-a {
-  color: inherit;
-}
+@media(max-width:370px){.top nav{font-size:1.1rem;gap:.1rem .65rem}}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}*{transition:none!important;animation:none!important}}

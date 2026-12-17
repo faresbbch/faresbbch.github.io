@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fares Blibeche | The price of a footballer</title>
+<meta name="description" content="Fares Blibeche, The price of a footballer: What is a footballer worth, and can a straight line tell?">
+<link rel="canonical" href="https://faresbbch.com/projects/football-prices.html">
+<link rel="icon" href="../images/cup.png">
+<link rel="preload" href="../fonts/PathwayGothicOne.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../fonts/Garamond Pro Bold Italic.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/project.css">
+<script src="../js/header.js" defer></script>
+
+</head>
+<body>
+<header class="top"><div>
+<a class="cup" href="../coffee.html" aria-label="Coffee"></a>
+<nav aria-label="Main"><a href="../index.html">Home</a><a href="../projects.html">Projects</a><a href="../cv.html">CV</a><a href="../contact.html">Contact</a></nav>
+</div></header>
+<main>
+<article class="project football">
+<section class="head"><figure><div class="over pitch"><img src="../images/football.jpg" alt="Football match in Colombes in 1920" width="1900" height="1000"><img src="../images/players-wide.png" alt=""></div></figure><div class="cartel football"><h1>What is a footballer worth, and can a straight line tell?</h1><p class="by">The price of a footballer, January 2026</p></div><p class="credit">English army against French army, Colombes, 25 April 1920. Agence Rol, Bibliothèque nationale de France. <a href="https://commons.wikimedia.org/wiki/File:Colombes,_25-4-20_(football)_association,_armée_anglaise_contre_armée_française_-_btv1b53036359f.jpg">Wikimedia Commons</a>, public domain. Each dot is a player of FIFA19: overall rating across, market value upwards, on a log scale.</p></section>
+<div class="cols"><dl><div><dt>Inventory</dt><dd>FB.2026.1</dd></div><div><dt>Date</dt><dd>January 2026</dd></div><div><dt>Context</dt><dd>Data Science class</dd></div><div><dt>Material</dt><dd>FIFA19 database: 17,954 players</dd></div><div><dt>Technique</dt><dd>Linear regression, LASSO, neural network</dd></div><div><dt>Access</dt><dd><p class="links"><a href="https://github.com/faresbbch/Football-Players-Pricing-cpes-project2">Code and article</a></p></dd></div></dl><div class="text"><h2>The question</h2><p>Clubs increasingly rely on data to recruit, and players have become financial assets. This project takes the position of a club analyst who wants a price for any player, from age, performance, physique and contract.</p>
+<h2>The method</h2><p>The FIFA19 database describes 17,954 players. I compared linear regression, LASSO and a neural network, each trained twice: once on the price in euros, once on its logarithm.</p>
+<h2>What it shows</h2><table><thead><tr><th>Model</th><th>Test error on price</th><th>Test error on log price</th></tr></thead><tbody><tr><td>Linear regression</td><td>€493,034</td><td>0.037</td></tr><tr><td>LASSO</td><td>€527,198</td><td>0.039</td></tr><tr><td>Neural network</td><td>€2,403,101</td><td>0.086</td></tr></tbody></table>
+<p>The simplest model wins on both scales. On the log scale, its typical error is about 9% of a player’s value, whatever the price range. On raw prices, the same €493,000 error applies to a €200,000 player and to a €50 million one.</p></div></div>
+</article>
+</main>
+</body>
+</html>

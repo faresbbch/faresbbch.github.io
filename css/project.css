@@ -1,0 +1,64 @@
+/* A project: picture with measurements over it, cartel, record, text */
+.head{display:grid;grid-template-columns:7fr 5fr;column-gap:2rem}
+.head figure{grid-column:1/-1}
+.head .cartel{position:relative;margin-top:-6.5rem;padding:1.8rem 2rem 2rem}
+.head h1{font-size:clamp(2.1rem,4.2vw,3.7rem);letter-spacing:-.02em}
+.head .by{margin:.8rem 0 0;font-size:1.35rem}
+.head .credit{padding-top:.8rem;margin:0}
+.over{position:relative}
+.over>img{width:100%}
+.over svg,.over img+img{position:absolute;inset:0;width:100%;height:100%}
+.jas svg{inset:5% auto auto 21%;width:62%;height:auto;color:var(--red)}
+.jas text{font-size:24px;fill:var(--ink)}
+.cards{color:#f6ead2}
+.cards svg{inset:3% auto auto 3%;width:auto;height:72%}
+/* manuscript and engraving are upright: shown whole, next to their cartel */
+.folio{position:relative}
+.folio img,.fantastic .head figure>img{width:100%}
+.seg{position:absolute;inset:0;width:100%;height:100%}
+.seg rect{fill:none;stroke-width:2.5}
+.seg rect.ar{stroke:#b3262a}
+.seg rect.al{stroke:#2f6b45}
+.seg text{font-size:34px}
+.seg text.ar{fill:#b3262a}
+.seg text.al{fill:#2f6b45}
+.aljamiado .head,.fantastic .head{grid-template-columns:5fr 7fr;grid-template-rows:auto 1fr}
+:is(.aljamiado,.fantastic) .head figure{grid-column:1;grid-row:1/3}
+:is(.aljamiado,.fantastic) .head .cartel{grid-column:2;margin:3rem 0 0}
+:is(.aljamiado,.fantastic) .head .credit{grid-column:2;align-self:end}
+
+.cols{display:grid;grid-template-columns:4fr 8fr;gap:3.5rem;margin:3.5rem 0 4rem;align-items:start}
+dl{margin:0;position:sticky;top:6.5rem}
+dl div{padding:.5rem 0;border-top:1px solid #b9ab95}
+dl div:last-child{border-bottom:1px solid #b9ab95}
+dt{font-family:var(--narrow);font-size:1.1rem;letter-spacing:.02em;color:var(--muted);line-height:1.2}
+dd{margin:0;font-size:1.15rem;line-height:1.35}
+.links{margin:0}
+.links a{display:block;font-weight:600;font-style:italic}
+.text{max-width:66ch;min-width:0}
+.text h2{font-size:2rem;margin:2.2rem 0 .6rem}
+.text h2:first-child{margin-top:0}
+.text figure{background:#fbf8f1;padding:1.4rem;margin:1.5rem 0}
+.text figure svg{width:100%;height:auto;overflow:visible}
+.text figure .network{padding:0 8%}
+.text figcaption{padding-top:1rem}
+.text svg text{font-size:22px}
+.steps{padding-left:1.3rem}
+.steps li{margin-bottom:.6rem}
+pre{background:var(--ink);color:var(--beige);padding:1.2rem 1.4rem;overflow-x:auto;font-size:1rem;line-height:1.5}
+table{width:100%;border-collapse:collapse;margin:0 0 1.2rem}
+th,td{text-align:left;padding:.5rem 1rem .5rem 0;border-bottom:1px solid #b9ab95}
+th{font-family:var(--narrow);font-weight:400;font-size:1.1rem;color:var(--muted)}
+.todo{font-style:italic;color:var(--muted)}
+@media(max-width:760px){
+  .head,.cols{grid-template-columns:minmax(0,1fr)}
+  .head .cartel{margin:-2.5rem 1.2rem 0 0;padding:1.3rem 1.2rem}
+  .aljamiado .head,.fantastic .head{grid-template-columns:minmax(0,1fr)}
+  :is(.aljamiado,.fantastic) .head :is(figure,.cartel,.credit){grid-column:1;grid-row:auto}
+  .head .cartel,:is(.aljamiado,.fantastic) .head .cartel{margin:0}
+  .cols{gap:2rem;margin-top:2rem}
+  .cols .text{order:-1}
+  dl{position:static}
+  .text figure{padding:.9rem}
+  .text svg text{font-size:28px}
+  }
